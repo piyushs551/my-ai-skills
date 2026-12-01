@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy this file per channel or video idea. Nothing here is sent anywhere; it only guides the skill's wording and filters.",
+  "channelName": "Example Channel",
+  "niche": "options trading explained for beginners",
+  "audience": "adults new to investing",
+  "language": "en",
+  "region": "US",
+  "formats": ["long-form", "shorts"],
+  "seedQueries": ["options trading for beginners", "calls vs puts explained", "options mistakes"],
+  "avoidWords": ["guaranteed", "get rich", "risk-free"],
+  "claimsPolicy": "Illustrative examples only. No performance claims. Always include an education-not-advice disclaimer.",
+  "tone": "plain, friendly, no hype"
+}

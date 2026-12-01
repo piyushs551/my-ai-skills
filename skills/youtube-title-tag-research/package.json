@@ -1,0 +1,1 @@
+{"name":"youtube-title-tag-research","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"test":"node --test tests/ytresearch.test.mjs"}}

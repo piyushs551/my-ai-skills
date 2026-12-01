@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+# raw API results and generated media are not source
+research-results*.json
+*.mp4
+*.wav
