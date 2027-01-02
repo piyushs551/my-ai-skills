@@ -19,7 +19,7 @@ Pick one as the spine, borrow at most one device from another. If unsure, ask.
 ## Step 1: Setup (ask once, at most 3 short questions, skip what is known)
 
 1. Topic and the one-sentence promise.
-2. Target length and format (A, B, C or D). A working title and thumbnail idea from video-packaging (concept mode) is the best target for the hook.
+2. Target length and format (A, B, C or D). Before scripting, settle the title and thumbnail idea with video-packaging (concept mode): its "Thumbnail step" has the style gallery, the Gemini prompt and the review checklist. Skip this if the user already has them. The hook must then pay off the thumbnail: say its number or claim within the first 15 seconds, using exactly the same figure.
 3. Facts, numbers or sources the user already has.
 
 If unattended, take the most reasonable reading, say which, continue.
@@ -63,7 +63,7 @@ Generate and deliver the output files at the end (packaged in a `.zip` archive w
 3. **scene-list.md:** Use a Markdown table with exactly this header, one row per voiceover paragraph, numbered from 1 with no gaps: `| # | Time Window | First Words | Visual | On-Screen | SFX | Background ID |`.
    - **Visual** names every character in the shot by cast `id`, for example `jensen and banker_1 at the counter`. If the owner supplies PNG figures, write `id:pose` with a pose from their manifest.
    - **On-Screen** is only what the viewer reads, never a note to the editor: plain text, or one of `card: TEXT`, `counter: $500`, `split-screen: LEFT | RIGHT`, `pill-tag: TEXT`, `stamp: TEXT`, `title-card: TEXT`, `ticker: TEXT`, `chart-bar: LABEL 10 | LABEL 20`, or `-` for nothing. Add `@"spoken words"` to show it when those exact words of that scene are said, and `; second beat @"spoken words": TEXT` for a second item. Avoid `grid`, `chart-line`, `typed-receipt` and `pointer-label` (each needs hand planning) and never use `speech-bubble` or `montage-flip`.
-   - **SFX** is `-` or a sound from the library, spelled as here with spaces: beep, boing, buzzer, chapter hit, chime, click, clink, coins, counter, creak, crickets, ding, door slam, fanfare, flip, footsteps, gavel, glass crack, hum, low note, paper, pop, power down, power up, record scratch, register, rise, riser, sad trombone, scribble, shutter, sparkle, squish, stamp, thud, tick, whoosh, whoosh short, wind.
+   - **SFX** is `-` or a sound from the library, spelled as here with spaces. Numbers and charts: counter, count up short, count up long, count down, number land, bar grow, chart reveal, progress fill, tick. Money: register, coins, clink, coin stack, coin spin, cash drawer, cash count, card tap, calculator. Desk and paper: keyboard typing, key press, enter key, click, paper, page turn, page rip, paper crumple, book close, flip, scribble, pen write, pen tick, highlighter, stamp, gavel. Doors and phone: door open, door close, door knock, door slam, doorbell, key lock, creak, phone ring, phone buzz, phone dial, message in. People: applause, crowd cheer, laugh, laugh awkward, ooh, ouch, cough, grunt, why, footsteps. Moves and hits: whoosh, whoosh short, pop, thud, chapter hit, riser, rise, low note, drumroll. Mood: ding, chime, sparkle, fanfare, sad, sad trombone, buzzer, beep, boing, squish, record scratch, glass crack, shutter, crickets, clock tick, hum, wind, power up, power down.
    - **Background ID** starts with `bg_` and is spelled the same in scene-prompts.md.
 
    Scenes must run 3 to 8 seconds (format A) or 5 to 12 seconds (B, C, D) so a 10-minute video has roughly 60 or more scenes without long multi-minute holds. Every scene's characters must match the "characters present" list in `scene-prompts.md` for its background id.
@@ -95,9 +95,23 @@ Generate and deliver the output files at the end (packaged in a `.zip` archive w
 
 Summarize in three lines: format, runtime estimate, open [VERIFY] items. List the proposed cast traits for the owner to confirm or change before rendering.
 
-## Step 7: Humanize (last step, after the checks pass)
+## Step 7: Humanize (required, a full pass, before any zip or delivery)
 
 Run the humanizer skill (https://github.com/blader/humanizer, invoked as /humanizer) on the spoken text so it reads like a person wrote it. It removes common AI-writing tells without changing what the text says.
+
+A light pass does not count. Writing the draft with the rules in mind does not count either. Do all of this, in order:
+
+1. Finish the draft and pass the Step 6 checks first.
+2. Load the humanizer skill in this session, even if it was used earlier for something else.
+3. Print voiceover.txt with scene numbers and read every line, first to last. Do not edit from memory of the draft.
+4. Test each line: would a person say this out loud to a friend? Look hardest for staged run-ups ("Here's what..."), "It isn't X. It's Y.", one-line morals after a number or scene, groups of three added for rhythm, several short sentences in a row, repeated openings, and sentences that are hard to follow by ear.
+5. Rewrite the lines that fail. Leave good lines alone, and never change a line just to raise the count.
+6. Print the full text again and read it once more from the top, because edits can add new problems. Repeat until a full read finds nothing to fix.
+7. Only then build the zip.
+
+In the hand-over, say how many lines were read, how many changed and how many full reads it took, and show the changed lines in a before and after table. If the full read was not done, say so plainly and do not call the script humanized.
+
+Rules for the pass:
 
 * Run it on the voiceover text only, in the one canonical version. Do not touch bracketed cue lines, the cast table, the fact table or scene-list rows.
 * It must keep every claim, number, name and source exactly as they are. If a rewrite changes a fact, reject that line and keep the original.
