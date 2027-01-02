@@ -30,6 +30,32 @@ General: one focal subject, 3 words or fewer, readable at phone size, high contr
 - **C:** huge 2 to 3 word line, alarmed close-up character, scale behind it (crowd, chart, countdown), badge such as DAY 60.
 - **D:** full-scene illustration filling the frame (dramatic setting with a clear focal prop), ONE expressive character reacting, 1 to 3 giant hand-lettered ALL CAPS words in yellow with a thick dark outline at the top, usually the subject plus a question mark. Teaser text, not the full title. Saturated colors, same lettering family across the series, vary scene and prop.
 Real people and brands: no look-alikes; use stand-ins and symbolic props; logos small or omitted. Plant story Easter eggs as props.
+### Thumbnail step: pick a style, generate, review
+**1. Pick from the style gallery.** Browse https://doorlessai.github.io/explainer-video/#thumbnails (133 styles). The page loads with scripts, so open it in a browser, or clone github.com/doorlessai/explainer-video and look at `docs/thumbnails/covers/NNN-slug.jpg`, with names and sample hooks in `docs/thumbnails/cases.js`. View the covers as pictures. Shortlist 2 or 3 whose idea fits the video's one main fact, and name them by number. Borrow the idea and layout only; never copy their artwork, characters or wording. Skip a style the channel used in its last video.
+
+**2. Give the user a Gemini prompt.** By default describe the video, not the finished picture, so Gemini can surprise us. Do not attach a draft, or it will copy it. Fill in this template:
+```
+I need a YouTube thumbnail for a video about [subject].
+TITLE: [title]
+VIDEO IDEA: [4 to 6 plain sentences with the most surprising real facts and the one lesson]
+AUDIENCE: [who they are and what they are not]
+FEELING: [for example shock, then curiosity]
+Give me 4 very different thumbnail concepts, each with its own visual idea and no more than 5 words of text. Don't repeat the title in the thumbnail. Each one must be easy to understand at phone size. Make them 16:9, bold and high contrast.
+```
+Write an exact-layout prompt only when the user asks for one.
+
+**3. Review what comes back.** When the user sends pictures, rank them in a short table: what works, what doesn't. Shrink each to 336x189 and 168x94 and look at it. Check:
+- Is it understood in one second without the title?
+- Is every number spelled right, in fact-table.md, and next to the thing it describes?
+- One main idea, no clutter, nothing touching the text, bottom right corner clear for the video length.
+- Strong contrast at small size (red text on a red glow fades).
+- No real logos, no copied characters.
+- Different from the channel's last thumbnail.
+
+**4. Fix and test.** Pick one winner and one A/B version that tests a different idea, not just a different color. For each, give a short Gemini edit prompt that says what to change and to keep everything else the same.
+
+Thumbnail text may be up to 5 words when it includes a number. This is the one exception to the 3-word rule. Do not use vidIQ for this step unless the user asks.
+
 Output per thumbnail: layout, exact text, palette, 4 to 6 props, what to avoid, plus a ready-to-paste image-generator prompt for the background (no text in the image). If an image tool is available, offer to generate and say the cost first.
 
 ## Description
@@ -49,7 +75,7 @@ First line and chapters must match the final cut. Never invent numbers or claims
 
 ## Checks
 - Title promise matches the first 30 seconds and real content; any N-minutes number matches runtime.
-- Thumbnail text 3 words or fewer; layout matches the pattern; no real-person look-alikes; text does not duplicate the title.
+- Thumbnail text 3 words or fewer, or up to 5 with a number; it passed the Thumbnail step review; layout matches the pattern; no real-person look-alikes; text does not duplicate the title.
 - Description has hook, sources, chapters, disclaimer where needed, AI line, hashtags; every number is in fact-table.md.
 Then hand over: 5 titles (one marked), thumbnail brief with generator prompt, description, tags, chapters, anything unverified.
 

@@ -19,7 +19,7 @@ Pick one as the spine, borrow at most one device from another. If unsure, ask.
 ## Step 1: Setup (ask once, at most 3 short questions, skip what is known)
 
 1. Topic and the one-sentence promise.
-2. Target length and format (A, B, C or D). A working title and thumbnail idea from video-packaging (concept mode) is the best target for the hook.
+2. Target length and format (A, B, C or D). Before scripting, settle the title and thumbnail idea with video-packaging (concept mode): its "Thumbnail step" has the style gallery, the Gemini prompt and the review checklist. Skip this if the user already has them. The hook must then pay off the thumbnail: say its number or claim within the first 15 seconds, using exactly the same figure.
 3. Facts, numbers or sources the user already has.
 
 If unattended, take the most reasonable reading, say which, continue.
@@ -95,9 +95,23 @@ Generate and deliver the output files at the end (packaged in a `.zip` archive w
 
 Summarize in three lines: format, runtime estimate, open [VERIFY] items. List the proposed cast traits for the owner to confirm or change before rendering.
 
-## Step 7: Humanize (last step, after the checks pass)
+## Step 7: Humanize (required, a full pass, before any zip or delivery)
 
 Run the humanizer skill (https://github.com/blader/humanizer, invoked as /humanizer) on the spoken text so it reads like a person wrote it. It removes common AI-writing tells without changing what the text says.
+
+A light pass does not count. Writing the draft with the rules in mind does not count either. Do all of this, in order:
+
+1. Finish the draft and pass the Step 6 checks first.
+2. Load the humanizer skill in this session, even if it was used earlier for something else.
+3. Print voiceover.txt with scene numbers and read every line, first to last. Do not edit from memory of the draft.
+4. Test each line: would a person say this out loud to a friend? Look hardest for staged run-ups ("Here's what..."), "It isn't X. It's Y.", one-line morals after a number or scene, groups of three added for rhythm, several short sentences in a row, repeated openings, and sentences that are hard to follow by ear.
+5. Rewrite the lines that fail. Leave good lines alone, and never change a line just to raise the count.
+6. Print the full text again and read it once more from the top, because edits can add new problems. Repeat until a full read finds nothing to fix.
+7. Only then build the zip.
+
+In the hand-over, say how many lines were read, how many changed and how many full reads it took, and show the changed lines in a before and after table. If the full read was not done, say so plainly and do not call the script humanized.
+
+Rules for the pass:
 
 * Run it on the voiceover text only, in the one canonical version. Do not touch bracketed cue lines, the cast table, the fact table or scene-list rows.
 * It must keep every claim, number, name and source exactly as they are. If a rewrite changes a fact, reject that line and keep the original.
